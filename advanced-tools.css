@@ -18,3 +18,8 @@
 @media(prefers-reduced-motion:no-preference){.tn-tools,.tn-tools li{animation:tn-enter .23s ease-out both}.tn-tools button{transition:background-color .15s,color .15s}.tn-tools button:hover:not([aria-pressed=true]){background:#e7f0fd}@keyframes tn-enter{from{opacity:0;transform:translateY(.3rem)}to{opacity:1;transform:translateY(0)}}}
 @media(prefers-reduced-motion:reduce){.tn-tools,.tn-tools *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media print{.tn-tools{display:none!important}}
+
+.tn-route-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.25rem 1rem;align-items:end}
+.tn-route-form .tn-actions{grid-column:1/-1}
+.tn-tools [hidden]{display:none!important}
+@media(max-width:35rem){.tn-route-form{grid-template-columns:1fr}}

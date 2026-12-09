@@ -76,18 +76,7 @@ const transportData = [
    2. PICKUP POINT DATA
    ========================= */
 
-const pickupPoints = [
-    "Main Bus Stop",
-    "Tambaram",
-    "Chrompet",
-    "Pallavaram",
-    "Guindy",
-    "Velachery",
-    "Adyar",
-    "Porur",
-    "Avadi",
-    "Ambattur"
-];
+
 
 
 /* =========================
@@ -178,7 +167,7 @@ function displayBuses(data) {
                 </span>
 
                 <span class="bus-status">
-                    Available
+                    ${bus.source === "local" ? "Local route" : "Demo route"}
                 </span>
 
             </div>
@@ -253,7 +242,8 @@ function viewBusDetails(busNumber) {
         `Bus Number: ${bus.busNumber}\n` +
         `Route: ${bus.route}\n` +
         `Pickup Point: ${bus.pickupPoint}\n` +
-        `Departure Time: ${bus.timing}`
+        `Departure Time: ${bus.timing}\n` +
+        `Source: ${bus.source === "local" ? "Local route (not verified)" : "Demo route"}`
     );
 }
 
@@ -315,7 +305,7 @@ function displayPickupPoints() {
 
     pickupList.innerHTML = "";
 
-    pickupPoints.forEach(point => {
+    [...new Set(transportData.map(bus => bus.pickupPoint))].forEach(point => {
 
         const card = document.createElement("div");
 
@@ -352,7 +342,8 @@ function displayTimings(data) {
 
         row.innerHTML = `
             <td>
-                <strong>Bus ${htmlText(bus.busNumber)}</strong>
+                <strong>Bus ${htmlText(bus.busNumber)}</strong><br>
+                <small>${bus.source === "local" ? "Local" : "Demo"}</small>
             </td>
 
             <td>${htmlText(bus.route)}</td>
@@ -378,7 +369,7 @@ function displayTimings(data) {
 
                 <strong>
                     <i aria-hidden="true" class="fa-solid fa-bus"></i>
-                    Bus ${htmlText(bus.busNumber)}
+                    Bus ${htmlText(bus.busNumber)} · ${bus.source === "local" ? "Local" : "Demo"}
                 </strong>
 
                 <span class="timing-badge">
