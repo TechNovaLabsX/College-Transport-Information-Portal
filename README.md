@@ -1,3 +1,91 @@
+# College Transport Information Portal
+
+Search sample college bus routes and timings, compare departures, manage browser-local routes, and export CSV or calendar reminders.
+
+[Open the GitHub Pages preview](https://technovalabsx.github.io/College-Transport-Information-Portal/)
+
+## Modules and functionality
+
+- **Directory:** Search and filter example routes, pickup points, and timings.
+- **Trip planner:** Time-window search, departure comparison, favourites, and local calendar/CSV exports.
+- **Route manager:** Add, edit, or delete your own local browser records without changing the built-in sample routes.
+
+## Stack and tools
+
+- HTML5 (page structure), CSS3 (responsive design), and vanilla JavaScript (behavior).
+- Vanilla JavaScript, localStorage, CSS decorative icons, and CSV/ICS file generation.
+- GitHub for source control and GitHub Pages for this preview. No package installation or build is needed for the main frontend.
+
+## Source files
+
+| File | Purpose |
+| --- | --- |
+| `index.html` | Page structure and accessible controls |
+| `style.css` | Layout, component styles, and responsive rules |
+| `script.js` | Input handling, user interface logic, and feature modules |
+
+## Functions and classes
+
+| Key function | Responsibility |
+| --- | --- |
+| `initializePortal()` | Loads the route directory and dashboard. |
+| `searchBuses()` | Filters bus cards by the current query. |
+| `routeFrom()` | Normalizes a browser-local route. |
+| `syncRoutes()` | Refreshes route views from sample and local data. |
+| `options()` | Filters planner choices by pickup and time. |
+| `calendar()` | Builds a calendar entry with departure time conversion. |
+
+**CSS classes:** `.hero`, `.dashboard`, `.routes-section`. **JavaScript:** the main app uses functions and browser events, not custom JavaScript classes.
+
+<details>
+<summary>Named functions in script.js</summary>
+
+`updateDashboard()`, `htmlText()`, `displayBuses()`, `viewBusDetails()`, `searchBuses()`, `clearSearchInput()`, `displayPickupPoints()`, `displayTimings()`, `initializePortal()`, `routeFrom()`, `syncRoutes()`, `minute()`, `options()`, `calendar()`, `csv()`, `download()`, `button()`, `update()`, `resetEdit()`, `renderLocal()`, `saveRoutes()`
+
+</details>
+
+## Flow diagram
+
+```mermaid
+flowchart TD
+    A["Load sample and local route data"] --> B
+    B["Search directory or filter planner"] --> C
+    C["Compare matching departures"] --> D
+    D["Optionally save a favourite"] --> E
+    E["Export CSV or a calendar reminder"]
+```
+
+## Run locally
+
+1. Clone this repository or use **Code → Download ZIP** and extract it.
+2. Open the folder in VS Code. Serve it with a local static server (for example, VS Code Live Server or Python's built-in server if Python is installed).
+3. Open the local address in a modern browser; no API key is required for the main frontend.
+
+```bash
+git clone https://github.com/TechNovaLabsX/College-Transport-Information-Portal.git
+cd College-Transport-Information-Portal
+python3 -m http.server 8000
+```
+
+For the Python command, open `http://localhost:8000`. Python serves the files only; it is not an application backend.
+
+## How to use
+
+1. Search the directory or pick a stop and departure window in the planner.
+2. Compare sample schedules and mark favourites. Use the calendar and CSV buttons as reference only.
+3. Open the local route manager to add or edit your own browser records.
+
+## Scope and data notes
+
+Not an official live timetable. Local entries remain on this browser and are not synchronized; always confirm actual transport times with the college.
+
+## Original author notes
+
+<details>
+<summary>Show original profile and project notes</summary>
+
+These notes are retained for attribution and historical context; the current feature list is above.
+
 👋 Hi, I'm E. Hemanathan
 
 🛡️ Certified Ethical Hacker | Cyber Security Researcher | Full Stack Developer | Founder & CEO
@@ -183,3 +271,5 @@ If you find my projects useful:
 Learn • Practice • Build • Secure
 
 © 2026 Cyber World University
+
+</details>
