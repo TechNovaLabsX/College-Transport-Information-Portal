@@ -1,0 +1,1231 @@
+/* =========================================================
+   COLLEGE TRANSPORT INFORMATION PORTAL
+   style.css
+   ========================================================= */
+
+/* =========================
+   1. GLOBAL STYLES
+   ========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f5f8fc;
+    color: #172033;
+    line-height: 1.6;
+}
+
+/* Reusable container */
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+
+/* =========================
+   2. HEADER
+   ========================= */
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    width: 100%;
+    min-height: 72px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 5%;
+
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid #e5eaf1;
+
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+}
+
+/* Logo */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #123c72;
+}
+
+.logo i {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #e8f1ff;
+    color: #1264c5;
+
+    border-radius: 12px;
+    font-size: 1.2rem;
+}
+
+
+/* Navigation */
+
+.navbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.navbar a {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 10px 13px;
+
+    color: #45546a;
+    font-size: 0.92rem;
+    font-weight: 600;
+
+    border-radius: 9px;
+
+    transition: all 0.3s ease;
+}
+
+.navbar a:hover {
+    color: #1264c5;
+    background: #eef5ff;
+}
+
+.navbar a i {
+    font-size: 0.85rem;
+}
+
+
+/* Mobile menu button */
+
+.menu-toggle {
+    display: none;
+
+    width: 42px;
+    height: 42px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: #eaf3ff;
+    color: #1264c5;
+
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+
+/* =========================
+   3. HERO SECTION
+   ========================= */
+
+.hero {
+    min-height: 570px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 80px 20px;
+
+    background:
+        radial-gradient(circle at 20% 20%, rgba(42, 119, 220, 0.12), transparent 30%),
+        radial-gradient(circle at 80% 70%, rgba(0, 170, 255, 0.1), transparent 30%),
+        linear-gradient(135deg, #f4f9ff, #ffffff);
+
+    position: relative;
+    overflow: hidden;
+}
+
+/* Decorative circles */
+
+.hero::before,
+.hero::after {
+    content: "";
+    position: absolute;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(18, 100, 197, 0.08);
+}
+
+.hero::before {
+    width: 350px;
+    height: 350px;
+    top: -150px;
+    left: -100px;
+}
+
+.hero::after {
+    width: 450px;
+    height: 450px;
+    bottom: -250px;
+    right: -120px;
+}
+
+.hero-content {
+    max-width: 800px;
+    position: relative;
+    z-index: 2;
+}
+
+
+/* Hero badge */
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 8px 15px;
+
+    background: #e8f2ff;
+    color: #1264c5;
+
+    border: 1px solid #d2e5ff;
+    border-radius: 50px;
+
+    font-size: 0.85rem;
+    font-weight: 700;
+
+    margin-bottom: 20px;
+}
+
+
+/* Hero heading */
+
+.hero h1 {
+    font-size: clamp(2.3rem, 6vw, 4.4rem);
+    line-height: 1.1;
+
+    color: #102d50;
+
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    display: block;
+    color: #1264c5;
+}
+
+.hero p {
+    max-width: 650px;
+    margin: 0 auto 30px;
+
+    color: #5c6b7d;
+    font-size: 1.08rem;
+}
+
+
+/* =========================
+   4. BUTTONS
+   ========================= */
+
+.primary-btn,
+.secondary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    border-radius: 10px;
+
+    font-weight: 700;
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+.primary-btn {
+    padding: 13px 23px;
+
+    color: white;
+    background: #1264c5;
+
+    box-shadow: 0 8px 20px rgba(18, 100, 197, 0.22);
+}
+
+.primary-btn:hover {
+    background: #0d4f9d;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(18, 100, 197, 0.3);
+}
+
+.secondary-btn {
+    padding: 12px 18px;
+
+    color: #1264c5;
+    background: #edf5ff;
+
+    border: 1px solid #d7e8ff;
+}
+
+.secondary-btn:hover {
+    background: #dcecff;
+}
+
+
+/* =========================
+   5. SECTION HEADING
+   ========================= */
+
+section {
+    scroll-margin-top: 80px;
+}
+
+.dashboard,
+.routes-section,
+.timings-section {
+    padding-top: 85px;
+    padding-bottom: 85px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-heading span {
+    display: inline-block;
+
+    color: #1264c5;
+
+    font-size: 0.82rem;
+    font-weight: 800;
+
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+
+    margin-bottom: 8px;
+}
+
+.section-heading h2 {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    color: #142f4f;
+    margin-bottom: 8px;
+}
+
+.section-heading p {
+    max-width: 650px;
+    margin: auto;
+
+    color: #6a7788;
+}
+
+
+/* =========================
+   6. DASHBOARD STATS
+   ========================= */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 25px;
+
+    background: white;
+
+    border: 1px solid #e5ebf2;
+    border-radius: 16px;
+
+    box-shadow: 0 8px 25px rgba(27, 55, 88, 0.06);
+
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(27, 55, 88, 0.1);
+}
+
+.stat-icon {
+    min-width: 52px;
+    width: 52px;
+    height: 52px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #eaf3ff;
+    color: #1264c5;
+
+    border-radius: 13px;
+
+    font-size: 1.25rem;
+}
+
+.stat-card h3 {
+    font-size: 1.8rem;
+    line-height: 1.2;
+    color: #173b63;
+}
+
+.stat-card p {
+    color: #718096;
+    font-size: 0.88rem;
+}
+
+
+/* =========================
+   7. SEARCH SECTION
+   ========================= */
+
+.search-section {
+    padding: 80px 0;
+
+    background: #102d50;
+}
+
+.search-section .section-heading span {
+    color: #79b9ff;
+}
+
+.search-section .section-heading h2 {
+    color: white;
+}
+
+.search-section .section-heading p {
+    color: #c2d1e2;
+}
+
+
+/* Search box */
+
+.search-box {
+    max-width: 900px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin: 0 auto;
+}
+
+.search-input-wrapper {
+    flex: 1;
+
+    position: relative;
+}
+
+.search-input-wrapper i {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    color: #718096;
+}
+
+.search-input-wrapper input {
+    width: 100%;
+
+    padding: 16px 20px 16px 50px;
+
+    border: 2px solid transparent;
+    border-radius: 12px;
+
+    outline: none;
+
+    background: white;
+    color: #172033;
+
+    font-size: 0.95rem;
+
+    transition: border 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.search-input-wrapper input:focus {
+    border-color: #6fb2ff;
+    box-shadow: 0 0 0 4px rgba(111, 178, 255, 0.15);
+}
+
+.search-box .secondary-btn {
+    background: #ffffff;
+    border: none;
+}
+
+
+/* =========================
+   8. BUS ROUTES
+   ========================= */
+
+.bus-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+
+/* Bus card */
+
+.bus-card {
+    background: white;
+
+    padding: 25px;
+
+    border: 1px solid #e4eaf1;
+    border-radius: 17px;
+
+    box-shadow: 0 8px 25px rgba(25, 55, 90, 0.06);
+
+    transition: all 0.3s ease;
+
+    position: relative;
+    overflow: hidden;
+}
+
+.bus-card::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 4px;
+
+    background: #1264c5;
+}
+
+.bus-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 35px rgba(25, 55, 90, 0.12);
+}
+
+
+/* Bus card header */
+
+.bus-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 22px;
+}
+
+.bus-number {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 7px 12px;
+
+    color: #1264c5;
+    background: #eaf3ff;
+
+    border-radius: 8px;
+
+    font-weight: 800;
+}
+
+.bus-number i {
+    font-size: 0.85rem;
+}
+
+.bus-status {
+    font-size: 0.75rem;
+    font-weight: 700;
+
+    padding: 5px 9px;
+
+    border-radius: 20px;
+
+    background: #e9f8ef;
+    color: #24804b;
+}
+
+
+/* Bus information */
+
+.bus-info {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+
+    margin-bottom: 22px;
+}
+
+.info-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    color: #5f6d7d;
+    font-size: 0.9rem;
+}
+
+.info-row i {
+    width: 20px;
+    color: #1264c5;
+    margin-top: 4px;
+}
+
+.info-row strong {
+    display: block;
+    color: #273b52;
+}
+
+
+/* View details button */
+
+.view-details-btn {
+    width: 100%;
+
+    padding: 11px;
+
+    border: 1px solid #d9e8fa;
+    border-radius: 9px;
+
+    background: #f4f8fd;
+    color: #1264c5;
+
+    font-weight: 700;
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+.view-details-btn:hover {
+    background: #1264c5;
+    color: white;
+}
+
+
+/* No results */
+
+.no-results {
+    text-align: center;
+
+    padding: 50px 20px;
+
+    background: white;
+
+    border-radius: 16px;
+    border: 1px solid #e4eaf1;
+}
+
+.no-results i {
+    font-size: 2.5rem;
+    color: #8ba0b8;
+    margin-bottom: 15px;
+}
+
+.no-results h3 {
+    color: #34495e;
+    margin-bottom: 5px;
+}
+
+.no-results p {
+    color: #7a8796;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* =========================
+   9. PICKUP POINTS
+   ========================= */
+
+.pickup-section {
+    padding: 85px 0;
+
+    background: #edf4fb;
+}
+
+.pickup-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 18px;
+}
+
+.pickup-card {
+    background: white;
+
+    padding: 25px 15px;
+
+    text-align: center;
+
+    border: 1px solid #dfe8f1;
+    border-radius: 15px;
+
+    box-shadow: 0 7px 20px rgba(25, 55, 90, 0.05);
+
+    transition: all 0.3s ease;
+}
+
+.pickup-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 28px rgba(25, 55, 90, 0.1);
+}
+
+.pickup-icon {
+    width: 55px;
+    height: 55px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 auto 14px;
+
+    background: #eaf3ff;
+    color: #1264c5;
+
+    border-radius: 50%;
+
+    font-size: 1.25rem;
+}
+
+.pickup-card h3 {
+    font-size: 0.98rem;
+    color: #243b55;
+}
+
+
+/* =========================
+   10. BUS TIMINGS
+   ========================= */
+
+.table-container {
+    width: 100%;
+
+    overflow-x: auto;
+
+    background: white;
+
+    border-radius: 16px;
+
+    border: 1px solid #e2e8f0;
+
+    box-shadow: 0 8px 25px rgba(25, 55, 90, 0.06);
+}
+
+.timings-table {
+    width: 100%;
+    border-collapse: collapse;
+
+    min-width: 700px;
+}
+
+.timings-table th {
+    padding: 17px 20px;
+
+    text-align: left;
+
+    background: #123c72;
+    color: white;
+
+    font-size: 0.9rem;
+}
+
+.timings-table td {
+    padding: 17px 20px;
+
+    border-bottom: 1px solid #edf1f5;
+
+    color: #586779;
+
+    font-size: 0.9rem;
+}
+
+.timings-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.timings-table tbody tr:hover {
+    background: #f6faff;
+}
+
+.timings-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.mobile-timings {
+    display: none;
+}
+
+
+/* =========================
+   11. FOOTER
+   ========================= */
+
+.footer {
+    background: #0b2038;
+    color: #d6e1ee;
+}
+
+.footer-content {
+    width: 90%;
+    max-width: 1200px;
+
+    margin: auto;
+
+    padding: 65px 0;
+
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 50px;
+}
+
+.footer .logo {
+    color: white;
+    margin-bottom: 15px;
+}
+
+.footer .logo i {
+    background: rgba(255, 255, 255, 0.1);
+    color: #83bdff;
+}
+
+.footer-brand p {
+    max-width: 400px;
+
+    color: #9fb1c5;
+
+    font-size: 0.92rem;
+}
+
+.footer h3 {
+    color: white;
+    font-size: 1rem;
+
+    margin-bottom: 17px;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.footer-links a {
+    color: #aebfd1;
+    font-size: 0.88rem;
+
+    transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+    color: white;
+}
+
+.footer-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.footer-contact p {
+    color: #aebfd1;
+    font-size: 0.88rem;
+}
+
+.footer-contact i {
+    width: 22px;
+    color: #83bdff;
+}
+
+.footer-bottom {
+    padding: 20px 5%;
+
+    text-align: center;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+
+    color: #879caf;
+
+    font-size: 0.8rem;
+}
+
+
+/* =========================
+   12. ANIMATIONS
+   ========================= */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-content {
+    animation: fadeUp 0.8s ease forwards;
+}
+
+
+/* =========================
+   13. TABLET RESPONSIVE
+   ========================= */
+
+@media (max-width: 1000px) {
+
+    .header {
+        padding: 0 4%;
+    }
+
+    .navbar {
+        gap: 2px;
+    }
+
+    .navbar a {
+        padding: 9px 8px;
+        font-size: 0.82rem;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .bus-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .pickup-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .footer-content {
+        grid-template-columns: 1.5fr 1fr 1fr;
+        gap: 30px;
+    }
+}
+
+
+/* =========================
+   14. MOBILE RESPONSIVE
+   ========================= */
+
+@media (max-width: 760px) {
+
+    html {
+        scroll-padding-top: 70px;
+    }
+
+    /* Header */
+
+    .header {
+        min-height: 68px;
+        padding: 0 5%;
+    }
+
+    .logo {
+        font-size: 1rem;
+    }
+
+    .logo i {
+        width: 38px;
+        height: 38px;
+    }
+
+    .menu-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .navbar {
+        position: absolute;
+
+        top: 68px;
+        left: 0;
+
+        width: 100%;
+
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+
+        padding: 10px 5% 15px;
+
+        background: white;
+
+        border-bottom: 1px solid #e5eaf1;
+
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .navbar.active {
+        display: flex;
+    }
+
+    .navbar a {
+        width: 100%;
+
+        padding: 13px;
+
+        border-radius: 8px;
+    }
+
+
+    /* Hero */
+
+    .hero {
+        min-height: 500px;
+        padding: 60px 20px;
+    }
+
+    .hero h1 {
+        font-size: 2.35rem;
+    }
+
+    .hero p {
+        font-size: 0.95rem;
+    }
+
+
+    /* Sections */
+
+    .dashboard,
+    .routes-section,
+    .timings-section {
+        padding-top: 65px;
+        padding-bottom: 65px;
+    }
+
+    .pickup-section,
+    .search-section {
+        padding: 65px 0;
+    }
+
+    .section-heading {
+        margin-bottom: 30px;
+    }
+
+
+    /* Dashboard */
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-card {
+        padding: 20px;
+    }
+
+
+    /* Search */
+
+    .search-box {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-box .secondary-btn {
+        width: 100%;
+    }
+
+
+    /* Bus cards */
+
+    .bus-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    /* Pickup */
+
+    .pickup-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+
+    /* Desktop table hidden */
+
+    .table-container {
+        display: none;
+    }
+
+    /* Mobile cards shown */
+
+    .mobile-timings {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .timing-card {
+        padding: 20px;
+
+        background: white;
+
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+
+        box-shadow: 0 7px 20px rgba(25, 55, 90, 0.06);
+    }
+
+    .timing-card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        margin-bottom: 15px;
+    }
+
+    .timing-card-header strong {
+        color: #1264c5;
+        font-size: 1.05rem;
+    }
+
+    .timing-badge {
+        padding: 5px 9px;
+
+        background: #eaf3ff;
+        color: #1264c5;
+
+        border-radius: 7px;
+
+        font-size: 0.78rem;
+        font-weight: 700;
+    }
+
+    .timing-detail {
+        display: flex;
+        gap: 10px;
+
+        padding: 8px 0;
+
+        color: #687789;
+        font-size: 0.88rem;
+    }
+
+    .timing-detail i {
+        width: 18px;
+        color: #1264c5;
+    }
+
+
+    /* Footer */
+
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 35px;
+
+        padding: 50px 0;
+    }
+
+    .footer-brand p {
+        max-width: 100%;
+    }
+}
+
+
+/* =========================
+   15. SMALL MOBILE
+   ========================= */
+
+@media (max-width: 450px) {
+
+    .container {
+        width: 92%;
+    }
+
+    .hero {
+        min-height: 460px;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .hero-badge {
+        font-size: 0.75rem;
+    }
+
+    .primary-btn {
+        width: 100%;
+    }
+
+    .pickup-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pickup-card {
+        padding: 20px;
+    }
+
+    .stat-card {
+        padding: 18px;
+    }
+
+    .search-input-wrapper input {
+        font-size: 0.85rem;
+        padding-right: 10px;
+    }
+
+    .footer-bottom {
+        font-size: 0.72rem;
+    }
+}
+
+
+/* =========================
+   16. ACCESSIBILITY
+   ========================= */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 3px solid rgba(18, 100, 197, 0.3);
+    outline-offset: 3px;
+}
+
+
+/* =========================
+   END OF STYLE.CSS
+   ========================= */
