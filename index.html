@@ -10,9 +10,15 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="advanced-tools.css">
 
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        /* Local decorative icons: no cross-origin stylesheet or font requests. */
+        i.fa-solid::before { display: inline-block; min-width: 1em; text-align: center; font-style: normal; }
+        .fa-bus::before { content: "🚌"; } .fa-bars::before { content: "☰"; }
+        .fa-house::before { content: "⌂"; } .fa-route::before { content: "⇢"; }
+        .fa-location-dot::before { content: "●"; } .fa-clock::before { content: "◷"; }
+        .fa-magnifying-glass::before { content: "⌕"; } .fa-xmark::before { content: "×"; }
+        .fa-circle-exclamation::before { content: "ⓘ"; } .fa-circle-info::before { content: "ⓘ"; }
+    </style>
 </head>
 
 <body>
@@ -21,35 +27,35 @@
     <header class="header">
 
         <div class="logo">
-            <i class="fa-solid fa-bus"></i>
+            <i aria-hidden="true" class="fa-solid fa-bus"></i>
             <span>College Transport</span>
         </div>
 
         <!-- Mobile Menu Button -->
         <button class="menu-toggle" id="menuToggle" aria-label="Open Menu">
-            <i class="fa-solid fa-bars"></i>
+            <i aria-hidden="true" class="fa-solid fa-bars"></i>
         </button>
 
         <!-- Navigation -->
         <nav class="navbar" id="navbar">
             <a href="#home">
-                <i class="fa-solid fa-house"></i> Home
+                <i aria-hidden="true" class="fa-solid fa-house"></i> Home
             </a>
 
             <a href="#routes">
-                <i class="fa-solid fa-route"></i> Bus Routes
+                <i aria-hidden="true" class="fa-solid fa-route"></i> Bus Routes
             </a>
 
             <a href="#pickup">
-                <i class="fa-solid fa-location-dot"></i> Pickup Points
+                <i aria-hidden="true" class="fa-solid fa-location-dot"></i> Pickup Points
             </a>
 
             <a href="#timings">
-                <i class="fa-solid fa-clock"></i> Bus Timings
+                <i aria-hidden="true" class="fa-solid fa-clock"></i> Bus Timings
             </a>
 
             <a href="#search">
-                <i class="fa-solid fa-magnifying-glass"></i> Search
+                <i aria-hidden="true" class="fa-solid fa-magnifying-glass"></i> Search
             </a>
         </nav>
 
@@ -65,7 +71,7 @@
             <div class="hero-content">
 
                 <span class="hero-badge">
-                    <i class="fa-solid fa-bus"></i>
+                    <i aria-hidden="true" class="fa-solid fa-bus"></i>
                     College Transportation
                 </span>
 
@@ -81,7 +87,7 @@
                 <p><strong>Demo data:</strong> Routes and times are samples. Confirm current service with your college before travelling.</p>
 
                 <a href="#search" class="primary-btn">
-                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <i aria-hidden="true" class="fa-solid fa-magnifying-glass"></i>
                     Search Bus
                 </a>
 
@@ -104,7 +110,7 @@
                 <!-- Total Buses -->
                 <div class="stat-card">
                     <div class="stat-icon">
-                        <i class="fa-solid fa-bus"></i>
+                        <i aria-hidden="true" class="fa-solid fa-bus"></i>
                     </div>
 
                     <div>
@@ -117,7 +123,7 @@
                 <!-- Available Routes -->
                 <div class="stat-card">
                     <div class="stat-icon">
-                        <i class="fa-solid fa-route"></i>
+                        <i aria-hidden="true" class="fa-solid fa-route"></i>
                     </div>
 
                     <div>
@@ -130,7 +136,7 @@
                 <!-- Pickup Points -->
                 <div class="stat-card">
                     <div class="stat-icon">
-                        <i class="fa-solid fa-location-dot"></i>
+                        <i aria-hidden="true" class="fa-solid fa-location-dot"></i>
                     </div>
 
                     <div>
@@ -143,7 +149,7 @@
                 <!-- Daily Timings -->
                 <div class="stat-card">
                     <div class="stat-icon">
-                        <i class="fa-solid fa-clock"></i>
+                        <i aria-hidden="true" class="fa-solid fa-clock"></i>
                     </div>
 
                     <div>
@@ -175,7 +181,7 @@
                 <div class="search-box">
 
                     <div class="search-input-wrapper">
-                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <i aria-hidden="true" class="fa-solid fa-magnifying-glass"></i>
 
                         <input
                             type="text"
@@ -188,7 +194,7 @@
                         type="button"
                         id="clearSearch"
                         class="secondary-btn">
-                        <i class="fa-solid fa-xmark"></i>
+                        <i aria-hidden="true" class="fa-solid fa-xmark"></i>
                         Clear
                     </button>
 
@@ -220,7 +226,7 @@
             <!-- No Results Message -->
             <div id="noResults" class="no-results hidden">
 
-                <i class="fa-solid fa-circle-exclamation"></i>
+                <i aria-hidden="true" class="fa-solid fa-circle-exclamation"></i>
 
                 <h3>No transport information found.</h3>
 
@@ -318,7 +324,7 @@
             <div class="footer-brand">
 
                 <div class="logo">
-                    <i class="fa-solid fa-bus"></i>
+                    <i aria-hidden="true" class="fa-solid fa-bus"></i>
                     <span>College Transport</span>
                 </div>
 
@@ -347,12 +353,12 @@
                 <h3>Transport</h3>
 
                 <p>
-                    <i class="fa-solid fa-bus"></i>
+                    <i aria-hidden="true" class="fa-solid fa-bus"></i>
                     College Bus Services
                 </p>
 
                 <p>
-                    <i class="fa-solid fa-clock"></i>
+                    <i aria-hidden="true" class="fa-solid fa-clock"></i>
                     Daily Morning Service
                 </p>
 
