@@ -39,8 +39,11 @@
   }
   const pad=n=>String(n).padStart(2,'0');
   function calendar(bus,date,now) {
-    if(!/^\d{4}-\d{2}-\d{2}$/.test(date))throw new Error('Choose a calendar date first.');
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||date.startsWith('0000-'))throw new Error('Choose a valid calendar date.');
+    const midnight=new Date(date+'T00:00:00Z');
+    if(!Number.isFinite(midnight.getTime())||midnight.toISOString().slice(0,10)!==date)throw new Error('Choose a valid calendar date.');
     const t=minute(bus.timing);
+    if(!Number.isFinite(t))throw new Error('This sample route has no valid departure time.');
     const clock=pad(Math.floor(t/60))+pad(t%60)+'00';
     const stamp=now.toISOString().replace(/[-:]|\.\d{3}/g,'');
     return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//TechNovaLabsX//Demo Transport//EN','BEGIN:VEVENT',
@@ -48,7 +51,11 @@
       'DTSTART:'+new Date(date+'T'+clock.slice(0,2)+':'+clock.slice(2,4)+':00+05:30').toISOString().replace(/[-:]|\.\d{3}/g,''),
       'SUMMARY:DEMO college bus '+bus.busNumber,'DESCRIPTION:Example route and time. Not an official schedule.','END:VEVENT','END:VCALENDAR',''].join('\r\n');
   }
-  const csvValue=value=>'"'+String(value).replace(/^[=+\-@\t\r]/,"'$&").replace(/"/g,'""')+'"';
+  const csvValue=value=>{
+    const raw=String(value);
+    const safe=/^(?:[\t\r\n]|[\s\u0000-\u001f\u007f]*[=+\-@＝＋－＠])/u.test(raw)?"'"+raw:raw;
+    return '"'+safe.replace(/"/g,'""')+'"';
+  };
   function csv(rows) {
     return [['Bus','Sample route','Pickup','Example departure (IST)'],...rows.map(b=>[b.busNumber,b.route,b.pickupPoint,b.timing])]
       .map(row=>row.map(csvValue).join(',')).join('\r\n')+'\r\n';
