@@ -89,6 +89,9 @@ const timingsTableBody = document.getElementById("timingsTableBody");
 const mobileTimings = document.getElementById("mobileTimings");
 
 const searchInput = document.getElementById("searchInput");
+const routeSearchStatus = document.getElementById("routeSearchStatus");
+const routeExampleStatus = document.getElementById("routeExampleStatus");
+const tryRouteExample = document.getElementById("tryRouteExample");
 const clearSearch = document.getElementById("clearSearch");
 const noResults = document.getElementById("noResults");
 
@@ -141,6 +144,10 @@ function htmlText(value) {
 function displayBuses(data) {
 
     busList.innerHTML = "";
+    if (routeSearchStatus) {
+        routeSearchStatus.textContent = data.length === 0 ? "No matching routes." :
+            data.length + (data.length === 1 ? " route shown below." : " routes shown below.");
+    }
 
     if (data.length === 0) {
 
@@ -469,10 +476,28 @@ navLinks.forEach(link => {
    ========================= */
 
 searchInput.addEventListener("input", () => {
-
+    if (routeExampleStatus) routeExampleStatus.textContent = "";
     searchBuses();
-
 });
+
+function tryExampleRouteSearch() {
+    const currentSearch = searchInput.value;
+    if (currentSearch !== "") {
+        routeExampleStatus.textContent = "Your existing search was kept. Clear it to try the sample.";
+    } else {
+        const demo = transportData.find(bus => bus.source !== "local");
+        if (!demo) return;
+        searchInput.value = demo.busNumber;
+        searchBuses();
+        routeExampleStatus.textContent = "Sample search: bus " + demo.busNumber + ". No route was saved.";
+    }
+    window.location.hash = "#search";
+    searchInput.focus({ preventScroll: true });
+}
+if (tryRouteExample && routeExampleStatus) {
+    tryRouteExample.hidden = false;
+    tryRouteExample.addEventListener("click", tryExampleRouteSearch);
+}
 
 
 /* =========================
@@ -480,9 +505,8 @@ searchInput.addEventListener("input", () => {
    ========================= */
 
 clearSearch.addEventListener("click", () => {
-
+    if (routeExampleStatus) routeExampleStatus.textContent = "";
     clearSearchInput();
-
 });
 
 
@@ -533,6 +557,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const demoNumbers = new Set(demo.map(bus => bus.busNumber));
   const panel = document.createElement('section');
   panel.className = 'container tn-tools';
+  panel.id = 'plan-trip';
   panel.setAttribute('aria-labelledby','tn-trip-tools');
   panel.innerHTML = '<h2 id="tn-trip-tools">Plan a trip</h2>'+
     '<p><strong>Not an official timetable.</strong> Demo routes are examples. Local routes are manually entered on this browser. Verify real travel with your college.</p>'+
@@ -540,7 +565,7 @@ document.addEventListener("DOMContentLoaded", () => {
     '<div class="tn-actions"><button type="button" data-action="favorites" aria-pressed="false">Show favorites only</button><button type="button" data-action="compare">Compare selected routes</button><button type="button" data-action="clear-selection">Clear selection</button><button type="button" data-action="csv">Export current options as CSV</button></div>'+
     '<label>Calendar date (personal reminder)<input type="date" data-date></label>'+
     '<p role="status" data-status></p><ul data-options></ul><div data-comparison></div>';
-  $('search').before(panel);
+  $('routes').after(panel);
   const q = sel => panel.querySelector(sel);
   const pickup = q('[data-pickup]'), list = q('[data-options]'), status = q('[data-status]');
   const comparison=q('[data-comparison]'), favoritesButton=q('[data-action="favorites"]');
@@ -685,15 +710,16 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   const manage=document.createElement('section');
   manage.className='container tn-tools';
+  manage.id='manage-local';
   manage.setAttribute('aria-labelledby','tn-manage-routes');
-  manage.innerHTML='<h2 id="tn-manage-routes">Manage local routes</h2><p>Saved in this browser only. Built-in demo routes cannot be edited. Use an unused bus ID for local routes.</p>'+
+  manage.innerHTML='<h2 id="tn-manage-routes">Manage local routes</h2><p>Save an entry to this browser profile only. Local entries are unverified and are not shared across devices. Built-in examples cannot be edited; choose an unused bus ID.</p>'+
     '<form class="tn-route-form"><label>Bus ID<input name="busNumber" maxlength="12" pattern="[A-Za-z0-9][A-Za-z0-9\\-]{0,11}" required placeholder="e.g. L-201"></label>'+
     '<label>Route name<input name="route" maxlength="80" required placeholder="e.g. Station to College"></label>'+
     '<label>Pickup point<input name="pickupPoint" maxlength="60" required></label>'+
     '<label>Departure (IST)<input name="timing" type="time" required></label>'+
     '<div class="tn-actions"><button type="submit">Add route</button><button type="button" data-cancel hidden>Cancel edit</button></div></form>'+
     '<p role="status" data-manage-status></p><ul data-local-list></ul>';
-  panel.before(manage);
+  panel.after(manage);
   const form=manage.querySelector('form'), formStatus=manage.querySelector('[data-manage-status]');
   const localList=manage.querySelector('[data-local-list]'), submit=form.querySelector('[type=submit]'), cancel=form.querySelector('[data-cancel]');
   let editing='';

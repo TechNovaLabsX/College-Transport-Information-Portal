@@ -74,12 +74,21 @@
                     Find your college bus route, pickup point,
                     and timing quickly and easily.
                 </p>
-                <p><strong>Demo and local data:</strong> Built-in routes are examples. Routes you add stay in this browser. Neither is an official timetable; confirm service before travelling.</p>
+                <p class="tn-source-note"><strong>Sample and local times only.</strong> This is not an official college timetable. Confirm current service with your college before travelling.</p>
 
-                <a href="#search" class="primary-btn">
-                    <i aria-hidden="true" class="fa-solid fa-magnifying-glass"></i>
-                    Search Bus
-                </a>
+                <nav class="tn-start" aria-label="Choose a transport task">
+                    <a href="#search" class="tn-start-link">
+                        <strong>Find a route</strong><span>Search by bus, pickup or time.</span>
+                    </a>
+                    <a href="#plan-trip" class="tn-start-link">
+                        <strong>Plan a trip</strong><span>Filter and compare departures.</span>
+                    </a>
+                    <a href="#manage-local" class="tn-start-link">
+                        <strong>Manage locally</strong><span>Add, edit or delete your own entries.</span>
+                    </a>
+                </nav>
+                <button type="button" id="tryRouteExample" class="secondary-btn tn-example-btn" hidden>Try a sample search</button>
+                <noscript><p>Enable JavaScript to search, plan, or manage local routes.</p></noscript>
 
             </div>
 
@@ -144,7 +153,7 @@
 
                     <div>
                         <h3 id="dailyTimings">0</h3>
-                        <p>Daily Timings</p>
+                        <p>Recorded departures</p>
                     </div>
                 </div>
 
@@ -154,13 +163,13 @@
 
 
         <!-- ================= SEARCH SECTION ================= -->
-        <section id="search" class="search-section">
+        <section id="search" class="search-section" aria-labelledby="route-search-title">
 
             <div class="container">
 
                 <div class="section-heading">
                     <span>Find Your Bus</span>
-                    <h2>Search Transport Information</h2>
+                    <h2 id="route-search-title">Find a route</h2>
                     <p>
                         Search using bus number, route, pickup point,
                         or timing.
@@ -177,7 +186,8 @@
                             type="text"
                             id="searchInput"
                             placeholder="Search bus number, route, pickup point or timing..."
-                            aria-label="Search transport information">
+                            aria-label="Search transport information"
+                            aria-describedby="routeSearchHelp">
                     </div>
 
                     <button
@@ -189,6 +199,9 @@
                     </button>
 
                 </div>
+                <p id="routeSearchHelp" class="tn-search-help">Search matches appear below. A demo route is a sample; a local route was entered on this browser and is unverified.</p>
+                <p id="routeSearchStatus" class="tn-search-status" role="status" aria-atomic="true"></p>
+                <p id="routeExampleStatus" class="tn-search-status" role="status" aria-atomic="true"></p>
 
             </div>
 
@@ -201,7 +214,7 @@
             <div class="section-heading">
                 <span>Transport Directory</span>
                 <h2>Bus Routes</h2>
-                <p>Explore available college bus routes and pickup details.</p>
+                <p>Browse demonstration and browser-local routes and pickup details. These are not verified service records.</p>
             </div>
 
 
@@ -263,7 +276,7 @@
                 <span>Schedule</span>
                 <h2>Bus Timings</h2>
                 <p>
-                    Check the morning departure timings for
+                    Review sample and local departure times for
                     each college bus.
                 </p>
             </div>

@@ -1264,3 +1264,19 @@ input:focus-visible {
         .fa-location-dot::before { content: "●"; } .fa-clock::before { content: "◷"; }
         .fa-magnifying-glass::before { content: "⌕"; } .fa-xmark::before { content: "×"; }
         .fa-circle-exclamation::before { content: "ⓘ"; } .fa-circle-info::before { content: "ⓘ"; }
+
+/* Mobile-first task chooser. Existing directory, editor and planner styles follow their own sections. */
+.tn-start{display:grid;grid-template-columns:minmax(0,1fr);gap:.55rem;max-width:46rem;margin:0 auto 1rem;text-align:left}
+.tn-start-link{display:flex;flex-direction:column;justify-content:center;min-height:44px;gap:.12rem;padding:.62rem .85rem;border-radius:.65rem;border:1px solid #6a88ad;background:#fff;color:#17355f;text-decoration:none;line-height:1.25}
+.tn-start-link:first-child{background:#174984;color:#fff;border-color:#174984}
+.tn-start-link strong{font-size:1rem}
+.tn-start-link span{font-size:.86rem}
+.tn-start-link:focus-visible,.tn-example-btn:focus-visible{outline:3px solid #903b00;outline-offset:3px}
+.tn-example-btn{min-height:44px}
+.tn-example-btn[hidden]{display:none}
+.hero p.tn-source-note{font-size:.94rem;margin-bottom:1rem}
+.tn-search-help,.tn-search-status{max-width:44rem;margin:.55rem auto 0;padding-inline:.4rem;color:#1b385f}
+.tn-search-status:empty{display:none}
+#search,#routes,#plan-trip,#manage-local{scroll-margin-top:6rem}
+@media(max-width:36rem){.hero{min-height:unset;padding:2rem 1rem}.hero-badge,.hero h1{margin-bottom:.7rem}.hero p{margin-bottom:1rem}.hero h1{font-size:clamp(1.9rem,7.5vw,2.7rem)}}
+@media(min-width:42rem){.tn-start{grid-template-columns:repeat(3,minmax(0,1fr))}}
