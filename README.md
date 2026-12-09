@@ -3,7 +3,7 @@
 ## Live site and project report
 
 - [Open the live Vercel website](https://college-transport-information-porta-two.vercel.app/)
-- [Download the Word project report](./docs/Project-Documentation.docx?raw=true)
+- [Download the Word project report](./docs/College%20Transport%20Information%20Portal.docx?raw=true)
 
 Search sample college bus routes and timings, compare departures, manage browser-local routes, and export CSV or calendar reminders.
 
