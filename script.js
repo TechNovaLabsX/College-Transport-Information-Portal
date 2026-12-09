@@ -143,6 +143,12 @@ function updateDashboard() {
    5. DISPLAY BUS CARDS
    ========================= */
 
+function htmlText(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    })[char]);
+}
+
 function displayBuses(data) {
 
     busList.innerHTML = "";
@@ -167,8 +173,8 @@ function displayBuses(data) {
             <div class="bus-card-header">
 
                 <span class="bus-number">
-                    <i class="fa-solid fa-bus"></i>
-                    Bus ${bus.busNumber}
+                    <i aria-hidden="true" class="fa-solid fa-bus"></i>
+                    Bus ${htmlText(bus.busNumber)}
                 </span>
 
                 <span class="bus-status">
@@ -181,31 +187,31 @@ function displayBuses(data) {
             <div class="bus-info">
 
                 <div class="info-row">
-                    <i class="fa-solid fa-route"></i>
+                    <i aria-hidden="true" class="fa-solid fa-route"></i>
 
                     <div>
                         <strong>Route</strong>
-                        ${bus.route}
+                        ${htmlText(bus.route)}
                     </div>
                 </div>
 
 
                 <div class="info-row">
-                    <i class="fa-solid fa-location-dot"></i>
+                    <i aria-hidden="true" class="fa-solid fa-location-dot"></i>
 
                     <div>
                         <strong>Pickup Point</strong>
-                        ${bus.pickupPoint}
+                        ${htmlText(bus.pickupPoint)}
                     </div>
                 </div>
 
 
                 <div class="info-row">
-                    <i class="fa-solid fa-clock"></i>
+                    <i aria-hidden="true" class="fa-solid fa-clock"></i>
 
                     <div>
                         <strong>Departure Time</strong>
-                        ${bus.timing}
+                        ${htmlText(bus.timing)}
                     </div>
                 </div>
 
@@ -214,14 +220,15 @@ function displayBuses(data) {
 
             <button
                 class="view-details-btn"
-                onclick="viewBusDetails('${bus.busNumber}')">
+                type="button">
 
-                <i class="fa-solid fa-circle-info"></i>
+                <i aria-hidden="true" class="fa-solid fa-circle-info"></i>
                 View Details
 
             </button>
         `;
 
+        busCard.querySelector(".view-details-btn").addEventListener("click", () => viewBusDetails(bus.busNumber));
         busList.appendChild(busCard);
     });
 }
@@ -316,10 +323,10 @@ function displayPickupPoints() {
 
         card.innerHTML = `
             <div class="pickup-icon">
-                <i class="fa-solid fa-location-dot"></i>
+                <i aria-hidden="true" class="fa-solid fa-location-dot"></i>
             </div>
 
-            <h3>${point}</h3>
+            <h3>${htmlText(point)}</h3>
         `;
 
         pickupList.appendChild(card);
@@ -345,15 +352,15 @@ function displayTimings(data) {
 
         row.innerHTML = `
             <td>
-                <strong>Bus ${bus.busNumber}</strong>
+                <strong>Bus ${htmlText(bus.busNumber)}</strong>
             </td>
 
-            <td>${bus.route}</td>
+            <td>${htmlText(bus.route)}</td>
 
-            <td>${bus.pickupPoint}</td>
+            <td>${htmlText(bus.pickupPoint)}</td>
 
             <td>
-                <strong>${bus.timing}</strong>
+                <strong>${htmlText(bus.timing)}</strong>
             </td>
         `;
 
@@ -370,12 +377,12 @@ function displayTimings(data) {
             <div class="timing-card-header">
 
                 <strong>
-                    <i class="fa-solid fa-bus"></i>
-                    Bus ${bus.busNumber}
+                    <i aria-hidden="true" class="fa-solid fa-bus"></i>
+                    Bus ${htmlText(bus.busNumber)}
                 </strong>
 
                 <span class="timing-badge">
-                    ${bus.timing}
+                    ${htmlText(bus.timing)}
                 </span>
 
             </div>
@@ -383,10 +390,10 @@ function displayTimings(data) {
 
             <div class="timing-detail">
 
-                <i class="fa-solid fa-route"></i>
+                <i aria-hidden="true" class="fa-solid fa-route"></i>
 
                 <span>
-                    ${bus.route}
+                    ${htmlText(bus.route)}
                 </span>
 
             </div>
@@ -394,10 +401,10 @@ function displayTimings(data) {
 
             <div class="timing-detail">
 
-                <i class="fa-solid fa-location-dot"></i>
+                <i aria-hidden="true" class="fa-solid fa-location-dot"></i>
 
                 <span>
-                    ${bus.pickupPoint}
+                    ${htmlText(bus.pickupPoint)}
                 </span>
 
             </div>
@@ -405,10 +412,10 @@ function displayTimings(data) {
 
             <div class="timing-detail">
 
-                <i class="fa-solid fa-clock"></i>
+                <i aria-hidden="true" class="fa-solid fa-clock"></i>
 
                 <span>
-                    Morning: ${bus.timing}
+                    Morning: ${htmlText(bus.timing)}
                 </span>
 
             </div>
